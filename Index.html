@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Mini Dashboard - Pemeriksaan Kelulusan</title>
+
+  <!-- Preload background image (Unsplash) -->
+  <link rel="preload" as="image" href="https://images.unsplash.com/photo-1501785888041-af3ef285b470?w=1600&q=80&auto=format&fit=crop">
+
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="script.js"></script>
+</head>
+<body>
+  <div class="site-overlay" aria-hidden="true"></div>
+
+  <main class="container" role="main">
+    <header class="header glass-card" aria-labelledby="app-title">
+      <h1 id="app-title">Pemeriksaan Kelulusan Mahasiswa</h1>
+      <p class="muted">Masukkan nama dan nilai, tekan "Periksa" — passing grade = <strong id="passing-grade">75</strong>.</p>
+    </header>
+
+    <section class="panel glass-card" aria-labelledby="form-title">
+      <h2 id="form-title" class="sr-only">Form Input Mahasiswa</h2>
+      <form id="check-form" novalidate>
+        <div class="form-row">
+          <label for="student-name">Nama Mahasiswa</label>
+          <input id="student-name" name="name" type="text" placeholder="Contoh: Budi Santoso" required autocomplete="name" aria-describedby="name-help name-error" />
+          <div id="name-help" class="input-help">Hanya huruf, spasi, tanda - dan ' (angka tidak diperbolehkan).</div>
+          <div id="name-error" class="input-error" aria-live="polite"></div>
+        </div>
+
+        <div class="form-row">
+          <label for="student-score">Nilai (0–100)</label>
+          <input id="student-score" name="score" type="number" inputmode="numeric" min="0" max="100" placeholder="88" required />
+        </div>
+
+        <div class="form-actions">
+          <button type="submit" id="btn-check" class="btn primary">Periksa</button>
+          <button type="button" id="btn-clear" class="btn ghost">Clear Data</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="panel glass-card" aria-labelledby="table-title">
+      <h2 id="table-title">Daftar Hasil</h2>
+
+      <div class="table-wrap">
+        <table id="results-table" aria-describedby="table-desc">
+          <caption id="table-desc" class="sr-only">Tabel berisi nama, nilai, dan status kelulusan mahasiswa</caption>
+          <thead>
+            <tr>
+              <th scope="col">#</th>
+              <th scope="col">Nama</th>
+              <th scope="col">Nilai</th>
+              <th scope="col">Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            <!-- Rows diisi oleh JavaScript -->
+          </tbody>
+        </table>
+      </div>
+
+      <div class="stats" aria-live="polite">
+        <span id="total-count">Total: 0</span>
+        <span id="pass-count">Lulus: 0</span>
+        <span id="fail-count">Tidak Lulus: 0</span>
+      </div>
+    </section>
+
+    <footer class="attribution">
+      Background: <a href="https://unsplash.com" target="_blank" rel="noopener noreferrer">Unsplash</a>. 
+      (Sertakan kredit fotografer sesuai foto yang Anda gunakan.)
+    </footer>
+  </main>
+</body>
+</html>
